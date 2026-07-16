@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragas-evaluation-pipeline"
+version = "0.1.0"
+description = "Dagster-native RAG quality evaluation example"
+requires-python = ">=3.11"
+dependencies = [
+  "dagster==1.13.3",
+  "dagster-webserver==1.13.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+# Opt-in real-RAGAS scoring (scorer="ragas"). Requires an LLM API key at runtime.
+# ragas 0.4.3 hard-imports langchain_community.chat_models.vertexai, which the
+# langchain 1.x line removed, so the langchain stack is pinned to the 0.3.x
+# generation. See INSTALLED_PACKAGES.md for the full rationale.
+ragas = [
+  "ragas==0.4.3",
+  "datasets>=3.0",
+  "langchain==0.3.27",
+  "langchain-core==0.3.79",
+  "langchain-community==0.3.31",
+  "langchain-openai==0.2.14",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
